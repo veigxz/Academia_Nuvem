@@ -33,8 +33,8 @@ public static class IdentityInitializer
         }
 
         // Dados do administrador inicial
-        string email = "admin@academia.com";
-        string senha = "Admin@123";
+        string email = Environment.GetEnvironmentVariable("ADMIN_EMAIL");
+        string senha = Environment.GetEnvironmentVariable("ADMIN_PASSWORD");
 
         var usuario = await userManager.FindByEmailAsync(email);
 
